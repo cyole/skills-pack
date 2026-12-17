@@ -24,7 +24,7 @@ const { version } = JSON.parse(await readFile('node_modules/skills/package.json'
 
 await writeFile(join(dir, 'package.json'), JSON.stringify({ name: 'consumer', private: true }))
 run(`npm i -D ./${tarball} skills@${version}`)
-run('npx skills sync -a opencode -y')
+run('npx skills sync -a opencode --no-frozen-lockfile -y')
 
 const missing = expected.filter(name => !existsSync(join(dir, '.agents/skills', name, 'SKILL.md')))
 if (missing.length) {
